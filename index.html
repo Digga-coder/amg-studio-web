@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AMG STUDIO | Tu studio de MARKETING DIGITAL</title>
+    <title>AMG STUDIO | Tu estudio de marketing digital y fotografía</title>
     <meta name="description" content="Especialistas en marketing digital y fotografía. Creemos en escuchar, entender y trabajar codo con codo contigo para el crecimiento de tu negocio.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,11 +13,13 @@
 <body>
     <header id="main-header">
         <nav class="container">
-            <div class="logo">AMG STUDIO</div>
+            <a href="#inicio" class="logo">
+                <img src="assets/logo-amg.svg" alt="AMG STUDIO" class="logo-img">
+            </a>
             <ul class="nav-links">
                 <li><a href="#inicio">Inicio</a></li>
                 <li><a href="#marketing">Marketing</a></li>
-                <li><a href="#fotografia">Fotografía</a></li>
+                <li><a href="#fotografia" class="nav-highlight">Fotografía</a></li>
                 <li><a href="#contacto">Contacto</a></li>
             </ul>
             <div class="mobile-menu-btn">
@@ -31,9 +33,10 @@
     <main>
         <!-- Inicio (Hero Section) -->
         <section id="inicio" class="hero section">
+            <div class="hero-bg-overlay"></div>
             <div class="container">
                 <div class="hero-content reveal-up">
-                    <h1>Tu studio de <span>MARKETING DIGITAL</span></h1>
+                    <h1>Tu estudio de <span>marketing digital y fotografía</span></h1>
                     <p>Sabemos que detrás de cada negocio hay muchas horas de ilusión y esfuerzo. No creemos en las fórmulas mágicas ni en los paquetes estándar. Creemos en escuchar, entender y trabajar codo con codo contigo... Nuestro objetivo es sencillo: poner nuestra experiencia técnica y creativa al servicio de tu crecimiento, explicándote cada paso de forma clara y honesta.</p>
                     <a href="#contacto" class="btn btn-primary">SOLICITA PRESUPUESTO</a>
                 </div>
@@ -46,43 +49,49 @@
                 <h2 class="section-title reveal-up">Nuestros Servicios</h2>
                 <div class="services-grid">
                     <div class="service-card reveal-up">
-                        <div class="icon">🌐</div>
-                        <h3>Sitios web y tiendas online</h3>
-                    </div>
-                    <div class="service-card reveal-up">
-                        <div class="icon">📦</div>
-                        <h3>Packaging and labeling</h3>
-                    </div>
-                    <div class="service-card reveal-up">
-                        <div class="icon">🎨</div>
-                        <h3>Imagen Corporativa</h3>
-                    </div>
-                    <div class="service-card reveal-up">
-                        <div class="icon">📚</div>
-                        <h3>Diseño editorial</h3>
-                    </div>
-                    <div class="service-card reveal-up">
-                        <div class="icon">📱</div>
-                        <h3>Community manager</h3>
+                        <div class="icon">📷</div>
+                        <h3>Fotografía y vídeo</h3>
+                        <p>Capturamos la esencia de tu evento, celebración o producto con un enfoque creativo y profesional.</p>
                     </div>
                     <div class="service-card reveal-up">
                         <div class="icon">💡</div>
                         <h3>Consultoría</h3>
+                        <p>Servicio especializado con conocimientos técnicos en el área, a fin de solucionar problemas o necesidades específicas.</p>
                     </div>
                     <div class="service-card reveal-up">
-                        <div class="icon">🚀</div>
-                        <h3>Diseño Web & SEO</h3>
-                        <p>Posicionamiento Web, Publicidad Online SEM, Inbound Marketing.</p>
+                        <div class="icon">📱</div>
+                        <h3>Community manager</h3>
+                        <p>Gestión, desarrollo y administración de redes sociales.</p>
+                    </div>
+                    <div class="service-card reveal-up">
+                        <div class="icon">🌍</div>
+                        <h3>Diseño web y SEO</h3>
+                        <p>Creación y posicionamiento de páginas web, publicidad online SEM, inbound marketing.</p>
                     </div>
                     <div class="service-card reveal-up">
                         <div class="icon">🛒</div>
-                        <h3>E-commerce</h3>
-                        <p>Tienda Online, Analítica Web, Redes Sociales, E-mail Marketing.</p>
+                        <h3>E-Commerce & Marketplace</h3>
+                        <p>Tienda online, analítica web, atención al cliente. Email marketing.</p>
+                    </div>
+                    <div class="service-card reveal-up">
+                        <div class="icon">🎨</div>
+                        <h3>Imagen corporativa</h3>
+                        <p>Creación de la Identidad Visual Corporativa de tu empresa; logotipo, versiones de marca, aplicaciones, papelería corporativa.</p>
+                    </div>
+                    <div class="service-card reveal-up">
+                        <div class="icon">📦</div>
+                        <h3>Packaging and labeling</h3>
+                        <p>Diseño de envase y etiquetado de productos.</p>
                     </div>
                     <div class="service-card reveal-up">
                         <div class="icon">✨</div>
-                        <h3>Reputación & Eventos</h3>
-                        <p>Reputación Online, Gestión eventos.</p>
+                        <h3>Reputación y eventos</h3>
+                        <p>Reputación online, influencers, gestión de eventos.</p>
+                    </div>
+                    <div class="service-card reveal-up">
+                        <div class="icon">🤖</div>
+                        <h3>IA</h3>
+                        <p>Automatización de sistemas y procesos, generación de bots.</p>
                     </div>
                 </div>
             </div>
@@ -102,9 +111,8 @@
             </div>
         </section>
 
-        
         <!-- Clientes / Marcas -->
-        <section class="clients section">
+        <section class="clients section clients-white">
             <div class="container text-center">
                 <h2 class="section-title reveal-up" style="margin-bottom: 2rem;">Marcas que confían en nosotros</h2>
                 <div class="clients-grid reveal-up">
@@ -120,206 +128,165 @@
             </div>
         </section>
 
-        <!-- Nuestra Historia -->
-        <section class="history section bg-darker">
-            <div class="container text-center">
-                <div class="reveal-up">
-                    <h2>Nuestra Historia</h2>
-                    <p>AMG Studio se destaca por su enfoque creativo y profesional... Nos especializamos en brindar soluciones creativas y efectivas para impulsar tu marca y negocio.</p>
-                    <a href="#contacto" class="btn btn-outline">Más información</a>
+        <!-- Opiniones de clientes -->
+        <section class="testimonials section bg-darker">
+            <div class="container">
+                <h2 class="section-title text-center reveal-up">Opiniones de nuestros clientes</h2>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card reveal-up">
+                        <div class="testimonial-header">
+                            <div class="testimonial-avatar" style="background:#4a90d9;">JMV</div>
+                            <div>
+                                <h4>JMV logística y transporte</h4>
+                                <span>Recomienda AMG marketing digital</span>
+                            </div>
+                        </div>
+                        <p>"Llevamos ya casi 3 años trabajando con Ángela. Empezó creándonos una nueva identidad de marca e imagen corporativa, nos diseñó los nuevos uniformes y las rotulaciones para nuestras instalaciones. También nos implantó los protocolos y normativas necesarios. Actualmente nos lleva las redes sociales y nos gestiona la página web. Anteriormente hemos realizado varias campañas de publicidad y eventos con ella. Estamos muy contentos con los resultados y su implicación. Siempre se adapta a nuestras necesidades. La recomendamos gratamente; es una gran profesional."</p>
+                    </div>
+                    <div class="testimonial-card reveal-up">
+                        <div class="testimonial-header">
+                            <div class="testimonial-avatar" style="background:#e74c3c;">IM</div>
+                            <div>
+                                <h4>Isabel María Martínez Fernández</h4>
+                                <span>Recomienda AMG marketing digital</span>
+                            </div>
+                        </div>
+                        <p>"Chica atenta y muy profesional. Me hizo el logo de mi tienda y acabé encantada. Volveré a contratarla."</p>
+                    </div>
+                    <div class="testimonial-card reveal-up">
+                        <div class="testimonial-header">
+                            <div class="testimonial-avatar" style="background:#27ae60;">NZ</div>
+                            <div>
+                                <h4>Nancy Zepeda Mba</h4>
+                                <span>Recomienda AMG marketing digital</span>
+                            </div>
+                        </div>
+                        <p>"Ángela está recomendada al 100%. Aunque yo estoy en Estados Unidos, trabajamos de forma digital en la creación de mi logotipo. Siempre hay buena comunicación; es muy atenta a mis sugerencias y cambios. Quedarán muy contentos con su trabajo."</p>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- Proyectos (Portfolio) -->
+        <!-- Álbum Fotográfico (Portfolio) -->
         <section class="portfolio section">
             <div class="container">
-                <h2 class="reveal-up">ALGUNOS PROYECTOS</h2>
+                <h2 class="reveal-up section-title">Álbum fotográfico</h2>
+
+                <h3 class="album-category reveal-up">Comuniones</h3>
                 <div class="portfolio-grid">
-                    <div class="project-item reveal-up" data-category="Amg">
-                        <img src="AMG STUDIO WEB-visuales/IMAGENES-VIDEOS PARA LA GALERIA/Amg/1702B7E5-93B6-4E74-8F36-3A58B6C5F9E5.jpg" alt="Amg - AMG Studio" loading="lazy">
-                        <div class="project-overlay">
-                            <span>Amg</span>
-                        </div>
-                    </div>
-                    <div class="project-item reveal-up" data-category="Amg">
-                        <img src="AMG STUDIO WEB-visuales/IMAGENES-VIDEOS PARA LA GALERIA/Amg/5C44012A-7D0C-43A7-BD74-B32F4A2237F1.jpg" alt="Amg - AMG Studio" loading="lazy">
-                        <div class="project-overlay">
-                            <span>Amg</span>
-                        </div>
-                    </div>
-                    <div class="project-item reveal-up" data-category="Amg">
-                        <img src="AMG STUDIO WEB-visuales/IMAGENES-VIDEOS PARA LA GALERIA/Amg/7AFE1369-2EDA-4880-BC2B-558BFCC79078.jpg" alt="Amg - AMG Studio" loading="lazy">
-                        <div class="project-overlay">
-                            <span>Amg</span>
-                        </div>
-                    </div>
-                    <div class="project-item reveal-up" data-category="Amg">
-                        <img src="AMG STUDIO WEB-visuales/IMAGENES-VIDEOS PARA LA GALERIA/Amg/9FFCD629-EFDD-49EE-89B2-FA6673088C95.jpg" alt="Amg - AMG Studio" loading="lazy">
-                        <div class="project-overlay">
-                            <span>Amg</span>
-                        </div>
-                    </div>
                     <div class="project-item reveal-up" data-category="Comuniones">
                         <img src="AMG STUDIO WEB-visuales/IMAGENES-VIDEOS PARA LA GALERIA/Comuniones/12698737286634455484.jpg" alt="Comuniones - AMG Studio" loading="lazy">
-                        <div class="project-overlay">
-                            <span>Comuniones</span>
-                        </div>
+                        <div class="project-overlay"><span>Comuniones</span></div>
                     </div>
                     <div class="project-item reveal-up" data-category="Comuniones">
                         <img src="AMG STUDIO WEB-visuales/IMAGENES-VIDEOS PARA LA GALERIA/Comuniones/13490578347554301187.jpg" alt="Comuniones - AMG Studio" loading="lazy">
-                        <div class="project-overlay">
-                            <span>Comuniones</span>
-                        </div>
+                        <div class="project-overlay"><span>Comuniones</span></div>
                     </div>
                     <div class="project-item reveal-up" data-category="Comuniones">
                         <img src="AMG STUDIO WEB-visuales/IMAGENES-VIDEOS PARA LA GALERIA/Comuniones/13490578347554825475.jpg" alt="Comuniones - AMG Studio" loading="lazy">
-                        <div class="project-overlay">
-                            <span>Comuniones</span>
-                        </div>
+                        <div class="project-overlay"><span>Comuniones</span></div>
                     </div>
                     <div class="project-item reveal-up" data-category="Comuniones">
                         <img src="AMG STUDIO WEB-visuales/IMAGENES-VIDEOS PARA LA GALERIA/Comuniones/13490578347560068355.jpg" alt="Comuniones - AMG Studio" loading="lazy">
-                        <div class="project-overlay">
-                            <span>Comuniones</span>
-                        </div>
+                        <div class="project-overlay"><span>Comuniones</span></div>
                     </div>
                     <div class="project-item reveal-up" data-category="Comuniones">
                         <img src="AMG STUDIO WEB-visuales/IMAGENES-VIDEOS PARA LA GALERIA/Comuniones/13490578347560330499.jpg" alt="Comuniones - AMG Studio" loading="lazy">
-                        <div class="project-overlay">
-                            <span>Comuniones</span>
-                        </div>
+                        <div class="project-overlay"><span>Comuniones</span></div>
                     </div>
                     <div class="project-item reveal-up" data-category="Comuniones">
                         <img src="AMG STUDIO WEB-visuales/IMAGENES-VIDEOS PARA LA GALERIA/Comuniones/13490578347560592643.jpg" alt="Comuniones - AMG Studio" loading="lazy">
-                        <div class="project-overlay">
-                            <span>Comuniones</span>
-                        </div>
+                        <div class="project-overlay"><span>Comuniones</span></div>
                     </div>
-                    <div class="project-item reveal-up" data-category="Cumpleaños">
-                        <img src="AMG STUDIO WEB-visuales/IMAGENES-VIDEOS PARA LA GALERIA/Cumplea%C3%B1os/IMG_1943.HEIC" alt="Cumpleaños - AMG Studio" loading="lazy">
-                        <div class="project-overlay">
-                            <span>Cumpleaños</span>
-                        </div>
+                </div>
+
+                <h3 class="album-category reveal-up">Empresas</h3>
+                <div class="portfolio-grid">
+                    <div class="project-item reveal-up" data-category="Empresas">
+                        <img src="AMG STUDIO WEB-visuales/IMAGENES-VIDEOS PARA LA GALERIA/Fotos%20para%20empresas/0554ECD8-0727-4A90-B60C-E2006CA48ACF.jpg" alt="Empresas - AMG Studio" loading="lazy">
+                        <div class="project-overlay"><span>Empresas</span></div>
                     </div>
-                    <div class="project-item reveal-up" data-category="Cumpleaños">
-                        <video src="AMG STUDIO WEB-visuales/IMAGENES-VIDEOS PARA LA GALERIA/Cumplea%C3%B1os/IMG_1993.MOV" autoplay muted loop playsinline></video>
-                        <div class="project-overlay">
-                            <span>Cumpleaños</span>
-                        </div>
+                    <div class="project-item reveal-up" data-category="Empresas">
+                        <img src="AMG STUDIO WEB-visuales/IMAGENES-VIDEOS PARA LA GALERIA/Fotos%20para%20empresas/C5AB3AE1-D8B6-4712-9A6B-4DFF9BDB5C73.jpg" alt="Empresas - AMG Studio" loading="lazy">
+                        <div class="project-overlay"><span>Empresas</span></div>
                     </div>
+                </div>
+
+                <h3 class="album-category reveal-up">Eventos deportivos</h3>
+                <div class="portfolio-grid">
                     <div class="project-item reveal-up" data-category="Eventos deportivos">
                         <video src="AMG STUDIO WEB-visuales/IMAGENES-VIDEOS PARA LA GALERIA/Eventos%20deportivos/0a18e991b92d4189b0d74f6b91b70e31.mov" autoplay muted loop playsinline></video>
-                        <div class="project-overlay">
-                            <span>Eventos deportivos</span>
-                        </div>
+                        <div class="project-overlay"><span>Eventos deportivos</span></div>
                     </div>
                     <div class="project-item reveal-up" data-category="Eventos deportivos">
                         <video src="AMG STUDIO WEB-visuales/IMAGENES-VIDEOS PARA LA GALERIA/Eventos%20deportivos/1d4b78e7bc39472195add434858a18fc.mov" autoplay muted loop playsinline></video>
-                        <div class="project-overlay">
-                            <span>Eventos deportivos</span>
-                        </div>
+                        <div class="project-overlay"><span>Eventos deportivos</span></div>
                     </div>
                     <div class="project-item reveal-up" data-category="Eventos deportivos">
                         <video src="AMG STUDIO WEB-visuales/IMAGENES-VIDEOS PARA LA GALERIA/Eventos%20deportivos/207505a6f4fd4ddd9bd382fe68876daa.mov" autoplay muted loop playsinline></video>
-                        <div class="project-overlay">
-                            <span>Eventos deportivos</span>
-                        </div>
+                        <div class="project-overlay"><span>Eventos deportivos</span></div>
                     </div>
                     <div class="project-item reveal-up" data-category="Eventos deportivos">
                         <video src="AMG STUDIO WEB-visuales/IMAGENES-VIDEOS PARA LA GALERIA/Eventos%20deportivos/20bd3fca988b4f3b8247724465004e41.mov" autoplay muted loop playsinline></video>
-                        <div class="project-overlay">
-                            <span>Eventos deportivos</span>
-                        </div>
+                        <div class="project-overlay"><span>Eventos deportivos</span></div>
                     </div>
                     <div class="project-item reveal-up" data-category="Eventos deportivos">
                         <video src="AMG STUDIO WEB-visuales/IMAGENES-VIDEOS PARA LA GALERIA/Eventos%20deportivos/3a40508b9b7341708912e5ffe1071459.mov" autoplay muted loop playsinline></video>
-                        <div class="project-overlay">
-                            <span>Eventos deportivos</span>
-                        </div>
+                        <div class="project-overlay"><span>Eventos deportivos</span></div>
                     </div>
                     <div class="project-item reveal-up" data-category="Eventos deportivos">
                         <video src="AMG STUDIO WEB-visuales/IMAGENES-VIDEOS PARA LA GALERIA/Eventos%20deportivos/47c758d441c54263803abb17d1ffec84.mov" autoplay muted loop playsinline></video>
-                        <div class="project-overlay">
-                            <span>Eventos deportivos</span>
-                        </div>
+                        <div class="project-overlay"><span>Eventos deportivos</span></div>
                     </div>
                     <div class="project-item reveal-up" data-category="Eventos deportivos">
                         <video src="AMG STUDIO WEB-visuales/IMAGENES-VIDEOS PARA LA GALERIA/Eventos%20deportivos/49d33484d8604660bf4755766e2af1b9.mov" autoplay muted loop playsinline></video>
-                        <div class="project-overlay">
-                            <span>Eventos deportivos</span>
-                        </div>
+                        <div class="project-overlay"><span>Eventos deportivos</span></div>
                     </div>
                     <div class="project-item reveal-up" data-category="Eventos deportivos">
                         <video src="AMG STUDIO WEB-visuales/IMAGENES-VIDEOS PARA LA GALERIA/Eventos%20deportivos/50a5fe7a1ea64137abba976119423c7d.mov" autoplay muted loop playsinline></video>
-                        <div class="project-overlay">
-                            <span>Eventos deportivos</span>
-                        </div>
+                        <div class="project-overlay"><span>Eventos deportivos</span></div>
                     </div>
                     <div class="project-item reveal-up" data-category="Eventos deportivos">
                         <video src="AMG STUDIO WEB-visuales/IMAGENES-VIDEOS PARA LA GALERIA/Eventos%20deportivos/626d0c323ea243299ca553f3f31a6024.mov" autoplay muted loop playsinline></video>
-                        <div class="project-overlay">
-                            <span>Eventos deportivos</span>
-                        </div>
+                        <div class="project-overlay"><span>Eventos deportivos</span></div>
                     </div>
                     <div class="project-item reveal-up" data-category="Eventos deportivos">
                         <video src="AMG STUDIO WEB-visuales/IMAGENES-VIDEOS PARA LA GALERIA/Eventos%20deportivos/9bdfe9135232498b8cc8ce6dde616f45.mov" autoplay muted loop playsinline></video>
-                        <div class="project-overlay">
-                            <span>Eventos deportivos</span>
-                        </div>
+                        <div class="project-overlay"><span>Eventos deportivos</span></div>
                     </div>
                     <div class="project-item reveal-up" data-category="Eventos deportivos">
                         <video src="AMG STUDIO WEB-visuales/IMAGENES-VIDEOS PARA LA GALERIA/Eventos%20deportivos/b4714c17f18f4f57a8ebf38238f4f882.mov" autoplay muted loop playsinline></video>
-                        <div class="project-overlay">
-                            <span>Eventos deportivos</span>
-                        </div>
+                        <div class="project-overlay"><span>Eventos deportivos</span></div>
                     </div>
                     <div class="project-item reveal-up" data-category="Eventos deportivos">
                         <video src="AMG STUDIO WEB-visuales/IMAGENES-VIDEOS PARA LA GALERIA/Eventos%20deportivos/d4d4507fbfb94761ad2e85d45f8da103.mov" autoplay muted loop playsinline></video>
-                        <div class="project-overlay">
-                            <span>Eventos deportivos</span>
-                        </div>
+                        <div class="project-overlay"><span>Eventos deportivos</span></div>
                     </div>
-                    <div class="project-item reveal-up" data-category="Eventos taurinos">
-                        <video src="AMG STUDIO WEB-visuales/IMAGENES-VIDEOS PARA LA GALERIA/Eventos%20taurinos/1b76ed8c9da64fcaac3be5d6cde7d408.mov" autoplay muted loop playsinline></video>
-                        <div class="project-overlay">
-                            <span>Eventos taurinos</span>
-                        </div>
-                    </div>
+                </div>
+
+                <h3 class="album-category reveal-up">Fiestas / Cumpleaños</h3>
+                <div class="portfolio-grid">
                     <div class="project-item reveal-up" data-category="Fiestas">
                         <img src="AMG STUDIO WEB-visuales/IMAGENES-VIDEOS PARA LA GALERIA/Fiestas/C25BC061-56C8-439A-B261-E76834C7CCC8.jpg" alt="Fiestas - AMG Studio" loading="lazy">
-                        <div class="project-overlay">
-                            <span>Fiestas</span>
-                        </div>
+                        <div class="project-overlay"><span>Fiestas</span></div>
                     </div>
                     <div class="project-item reveal-up" data-category="Fiestas">
                         <video src="AMG STUDIO WEB-visuales/IMAGENES-VIDEOS PARA LA GALERIA/Fiestas/IMG_0964.MOV" autoplay muted loop playsinline></video>
-                        <div class="project-overlay">
-                            <span>Fiestas</span>
-                        </div>
+                        <div class="project-overlay"><span>Fiestas</span></div>
                     </div>
-                    <div class="project-item reveal-up" data-category="Fiestas">
-                        <video src="AMG STUDIO WEB-visuales/IMAGENES-VIDEOS PARA LA GALERIA/Fiestas/IMG_0986.MOV" autoplay muted loop playsinline></video>
-                        <div class="project-overlay">
-                            <span>Fiestas</span>
-                        </div>
+                    <div class="project-item reveal-up" data-category="Cumpleaños">
+                        <img src="AMG STUDIO WEB-visuales/IMAGENES-VIDEOS PARA LA GALERIA/Cumplea%C3%B1os/IMG_1943.HEIC" alt="Cumpleaños - AMG Studio" loading="lazy">
+                        <div class="project-overlay"><span>Cumpleaños</span></div>
                     </div>
-                    <div class="project-item reveal-up" data-category="Fotos para empresas">
-                        <img src="AMG STUDIO WEB-visuales/IMAGENES-VIDEOS PARA LA GALERIA/Fotos%20para%20empresas/0554ECD8-0727-4A90-B60C-E2006CA48ACF.jpg" alt="Fotos para empresas - AMG Studio" loading="lazy">
-                        <div class="project-overlay">
-                            <span>Fotos para empresas</span>
-                        </div>
-                    </div>
-                    <div class="project-item reveal-up" data-category="Fotos para empresas">
-                        <img src="AMG STUDIO WEB-visuales/IMAGENES-VIDEOS PARA LA GALERIA/Fotos%20para%20empresas/C5AB3AE1-D8B6-4712-9A6B-4DFF9BDB5C73.jpg" alt="Fotos para empresas - AMG Studio" loading="lazy">
-                        <div class="project-overlay">
-                            <span>Fotos para empresas</span>
-                        </div>
+                    <div class="project-item reveal-up" data-category="Cumpleaños">
+                        <video src="AMG STUDIO WEB-visuales/IMAGENES-VIDEOS PARA LA GALERIA/Cumplea%C3%B1os/IMG_1993.MOV" autoplay muted loop playsinline></video>
+                        <div class="project-overlay"><span>Cumpleaños</span></div>
                     </div>
                 </div>
+
                 <div class="portfolio-footer reveal-up">
-                    <p>+ ALBUM FOTOS DE EVENTOS</p>
-                    <a href="#" class="btn btn-outline">VER TODOS LOS PROYECTOS</a>
+                    <p>+ ÁLBUM FOTOS DE EVENTOS</p>
+                    <a href="#" class="btn btn-outline">VER TODAS LAS IMÁGENES</a>
                 </div>
             </div>
         </section>
@@ -331,9 +298,13 @@
                     <h2>¿Quieres recibir gratis un informe de tu sitio web?</h2>
                     <p>Estamos deseando conocer tu historia. Cuéntanos qué necesitas... Llámanos o escríbenos para una primera valoración sin compromiso.</p>
                     <ul class="contact-details">
-                        <li><strong>Carmen</strong></li>
-                        <li><a href="tel:+34652229306">652 229 306</a></li>
-                        <li><a href="mailto:info@marketingdigitalnavarra.es">info@marketingdigitalnavarra.es</a></li>
+                        <li><strong>Ángela Martínez Gómez</strong></li>
+                        <li><a href="tel:+34622101869">622 101 869</a></li>
+                        <li><a href="mailto:mktdigitalamg@gmail.com">mktdigitalamg@gmail.com</a></li>
+                        <li class="social-contact">
+                            <a href="https://facebook.com" target="_blank" aria-label="Facebook">📘</a>
+                            <a href="https://instagram.com" target="_blank" aria-label="Instagram">📸</a>
+                        </li>
                     </ul>
                 </div>
                 <div class="contact-form reveal-right">

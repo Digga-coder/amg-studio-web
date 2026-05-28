@@ -83,10 +83,15 @@ nav {
 }
 
 .logo {
-    font-weight: 700;
-    font-size: 1.5rem;
-    letter-spacing: 3px;
-    color: var(--text-color);
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.logo-img {
+    height: 50px;
+    width: auto;
+    transition: var(--transition);
 }
 
 .nav-links {
@@ -98,8 +103,8 @@ nav {
 .nav-links a {
     color: var(--text-color);
     text-decoration: none;
-    font-size: 0.9rem;
-    font-weight: 400;
+    font-size: 0.95rem;
+    font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 1px;
     transition: var(--transition);
@@ -108,6 +113,12 @@ nav {
 
 .nav-links a:hover {
     opacity: 1;
+}
+
+.nav-links a.nav-highlight {
+    color: #ffd700;
+    opacity: 1;
+    font-weight: 700;
 }
 
 .mobile-menu-btn {
@@ -130,18 +141,24 @@ nav {
     display: flex;
     align-items: center;
     position: relative;
-    background: radial-gradient(circle at 70% 30%, #151515 0%, #000 100%);
     overflow: hidden;
+    background: url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=1920') center/cover no-repeat;
 }
 
-.hero::after {
-    content: '';
+.hero-bg-overlay {
     position: absolute;
+    top: 0;
+    left: 0;
     width: 100%;
     height: 100%;
-    background: url('AMG STUDIO WEB-visuales/IMAGENES-VIDEOS PARA LA GALERIA/Amg/1702B7E5-93B6-4E74-8F36-3A58B6C5F9E5.jpg') center/cover;
-    opacity: 0.1;
-    z-index: -1;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(2px);
+    z-index: 0;
+}
+
+.hero .container {
+    position: relative;
+    z-index: 1;
 }
 
 .hero-content {
@@ -162,15 +179,16 @@ nav {
     font-size: 3.5rem;
     letter-spacing: 2px;
     margin-top: 0.5rem;
-    opacity: 0.8;
+    opacity: 0.9;
 }
 
 .hero p {
-    font-size: 1.2rem;
-    color: var(--text-dim);
+    font-size: 1.3rem;
+    color: #e0e0e0;
     margin-bottom: 2.5rem;
-    font-weight: 300;
+    font-weight: 400;
     max-width: 700px;
+    line-height: 1.7;
 }
 
 /* Buttons */
@@ -182,7 +200,7 @@ nav {
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 2px;
-    font-size: 0.9rem;
+    font-size: 0.95rem;
     transition: var(--transition);
     cursor: pointer;
     border: none;
@@ -239,33 +257,50 @@ nav {
 }
 
 .service-card h3 {
-    font-size: 1.2rem;
+    font-size: 1.3rem;
     margin-bottom: 1rem;
     text-transform: uppercase;
+    font-weight: 700;
 }
 
 .service-card p {
-    font-size: 0.9rem;
-    color: var(--text-dim);
+    font-size: 1.05rem;
+    color: #d0d0d0;
+    font-weight: 400;
+    line-height: 1.6;
 }
 
 /* Portfolio */
 .portfolio-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2rem;
-    margin-bottom: 4rem;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+    grid-auto-flow: dense;
+}
+
+.album-category {
+    font-size: 1.4rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 3rem 0 1.5rem;
+    color: var(--text-color);
+    border-left: 4px solid var(--text-color);
+    padding-left: 1rem;
 }
 
 .portfolio-footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    margin-top: 2rem;
 }
 
 .portfolio-footer p {
     font-weight: 600;
     letter-spacing: 1px;
+    font-size: 1.1rem;
 }
 
 /* Contact */
@@ -276,12 +311,29 @@ nav {
 
 .contact-details li {
     margin-bottom: 1rem;
-    font-size: 1.1rem;
+    font-size: 1.2rem;
+    font-weight: 500;
 }
 
 .contact-details a {
     color: var(--text-color);
     text-decoration: none;
+}
+
+.social-contact {
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.5rem;
+    font-size: 1.8rem;
+}
+
+.social-contact a {
+    transition: transform 0.3s ease;
+    text-decoration: none;
+}
+
+.social-contact a:hover {
+    transform: scale(1.2);
 }
 
 .contact-form {
@@ -295,10 +347,11 @@ nav {
 
 .form-group label {
     display: block;
-    font-size: 0.8rem;
+    font-size: 0.9rem;
     text-transform: uppercase;
     margin-bottom: 0.5rem;
     letter-spacing: 1px;
+    font-weight: 600;
 }
 
 .form-group input,
@@ -310,6 +363,7 @@ nav {
     color: var(--text-color);
     font-family: var(--font-main);
     transition: var(--transition);
+    font-size: 1rem;
 }
 
 .form-group input:focus,
@@ -323,7 +377,7 @@ nav {
     align-items: center;
     gap: 0.5rem;
     margin-bottom: 2rem;
-    font-size: 0.8rem;
+    font-size: 0.9rem;
 }
 
 .form-checkbox a {
@@ -349,8 +403,9 @@ footer {
 }
 
 .hashtags span {
-    font-size: 0.8rem;
+    font-size: 0.9rem;
     color: var(--text-dim);
+    font-weight: 500;
 }
 
 .social-links {
@@ -362,13 +417,151 @@ footer {
     color: var(--text-color);
     text-decoration: none;
     font-weight: 600;
-    font-size: 0.9rem;
+    font-size: 0.95rem;
 }
 
 .footer-bottom {
     text-align: center;
-    font-size: 0.8rem;
+    font-size: 0.9rem;
     color: var(--text-dim);
+}
+
+/* Testimonials */
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.testimonial-card {
+    background: #111;
+    border: 1px solid var(--accent-color);
+    padding: 2.5rem;
+    transition: var(--transition);
+}
+
+.testimonial-card:hover {
+    transform: translateY(-5px);
+    border-color: #555;
+}
+
+.testimonial-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.testimonial-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.testimonial-header h4 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+}
+
+.testimonial-header span {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    font-weight: 500;
+}
+
+.testimonial-card > p {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #d0d0d0;
+    font-style: italic;
+}
+
+/* Clients */
+.clients-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 3rem;
+    margin-top: 2rem;
+}
+
+.client-logo img {
+    max-width: 160px;
+    max-height: 90px;
+    object-fit: contain;
+    transition: var(--transition);
+}
+
+.clients-white {
+    background-color: #f5f5f5;
+    color: #000;
+}
+
+.clients-white .section-title {
+    color: #000;
+}
+
+.clients-white .client-logo img {
+    filter: none;
+    opacity: 1;
+}
+
+/* Portfolio Items */
+.project-item {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    aspect-ratio: auto !important;
+    background: transparent !important;
+}
+
+.project-item img,
+.project-item video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.project-item:hover img,
+.project-item:hover video {
+    transform: scale(1.05);
+}
+
+.project-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 2rem 1rem 1rem;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    color: #fff;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    display: flex;
+    align-items: flex-end;
+}
+
+.project-item:hover .project-overlay {
+    opacity: 1;
+}
+
+.project-overlay span {
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
 }
 
 /* Animations */
@@ -457,6 +650,10 @@ footer {
         font-size: 2.8rem;
     }
 
+    .hero p {
+        font-size: 1.1rem;
+    }
+
     .nav-links {
         display: none;
     }
@@ -489,82 +686,12 @@ footer {
     .social-links {
         justify-content: center;
     }
-}
-/* Dynamic Visuals Additions */
-.clients-grid {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 3rem;
-    margin-top: 2rem;
-}
 
-.client-logo img {
-    max-width: 150px;
-    max-height: 80px;
-    object-fit: contain;
-    filter: grayscale(100%) brightness(200%);
-    opacity: 0.7;
-    transition: var(--transition);
-}
+    .logo-img {
+        height: 40px;
+    }
 
-.client-logo img:hover {
-    filter: grayscale(0%) brightness(100%);
-    opacity: 1;
-}
-
-/* Portfolio Masonry */
-.portfolio-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 1.5rem;
-    grid-auto-flow: dense;
-}
-
-.project-item {
-    position: relative;
-    border-radius: 8px;
-    overflow: hidden;
-    aspect-ratio: auto !important; /* Override inline styles if any */
-    background: transparent !important;
-}
-
-.project-item img,
-.project-item video {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.5s ease;
-}
-
-.project-item:hover img,
-.project-item:hover video {
-    transform: scale(1.05);
-}
-
-.project-overlay {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    padding: 2rem 1rem 1rem;
-    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
-    color: #fff;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    display: flex;
-    align-items: flex-end;
-}
-
-.project-item:hover .project-overlay {
-    opacity: 1;
-}
-
-.project-overlay span {
-    font-weight: 600;
-    text-transform: uppercase;
-    font-size: 0.9rem;
-    letter-spacing: 1px;
+    .testimonials-grid {
+        grid-template-columns: 1fr;
+    }
 }
