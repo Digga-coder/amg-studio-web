@@ -5,14 +5,27 @@
     --text-dim: #a0a0a0;
     --primary-color: #ffffff;
     --accent-color: #333333;
+    --burgundy: #b22e4c;
     --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     --font-main: 'Montserrat', sans-serif;
+
+    /* PENDIENTE: cambiar por la foto de la oficina (plantas + rótulo AMG en la pared)
+       que tiene que ir a juego con la de la sección #fotografia. Se muestra siempre en
+       blanco y negro (el filtro grayscale está en .hero::before), así que basta con
+       apuntar aquí al archivo en color y no hay que editar nada más. */
+    --hero-bg: url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=1920');
 }
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+/* scroll-behavior va aquí y no en el selector universal: en `*` se aplicaba a
+   TODOS los contenedores con scroll, incluido el carrusel de servicios, cuyo
+   movimiento lo controla el JS. Aquí sigue suavizando los enlaces del menú. */
+html {
     scroll-behavior: smooth;
 }
 
@@ -116,7 +129,7 @@ nav {
 }
 
 .nav-links a.nav-highlight {
-    color: #ffd700;
+    color: var(--burgundy);
     opacity: 1;
     font-weight: 700;
 }
@@ -142,7 +155,18 @@ nav {
     align-items: center;
     position: relative;
     overflow: hidden;
-    background: url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=1920') center/cover no-repeat;
+    background-color: var(--bg-color);
+}
+
+/* La foto va aquí y no en .hero para poder pasarla a blanco y negro sin
+   afectar al logo ni al texto que van encima. */
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--hero-bg) center center / cover no-repeat;
+    filter: grayscale(1) contrast(1.05);
+    z-index: 0;
 }
 
 .hero-bg-overlay {
@@ -153,16 +177,25 @@ nav {
     height: 100%;
     background: rgba(0, 0, 0, 0.65);
     backdrop-filter: blur(2px);
-    z-index: 0;
+    z-index: 1;
 }
 
 .hero .container {
     position: relative;
-    z-index: 1;
+    z-index: 2;
 }
 
 .hero-content {
     max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.hero-logo {
+    display: block;
+    width: min(340px, 70vw);
+    height: auto;
+    margin: 0 auto 2.5rem;
 }
 
 .hero h1 {
@@ -171,6 +204,16 @@ nav {
     margin-bottom: 2rem;
     font-weight: 700;
     letter-spacing: -2px;
+}
+
+.hero-claim {
+    margin-top: 1.5rem;
+    font-size: 1.35rem;
+    letter-spacing: 0.5px;
+}
+
+.hero-claim strong {
+    font-weight: 700;
 }
 
 .hero h1 span {
@@ -185,7 +228,7 @@ nav {
 .hero p {
     font-size: 1.3rem;
     color: #e0e0e0;
-    margin-bottom: 2.5rem;
+    margin: 0 auto 2.5rem;
     font-weight: 400;
     max-width: 700px;
     line-height: 1.7;
@@ -232,11 +275,133 @@ nav {
     width: 100%;
 }
 
-/* Services Grid */
-.services-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+/* Services Carousel
+   Antes era una rejilla de 9 tarjetas apiladas: en móvil obligaba a bajar muchísimo
+   antes de llegar al resto de la web (amg.pdf pág. 5). Ahora van en carrusel con
+   flechas y scroll lateral con snap. */
+.services-carousel {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.services-track {
+    display: flex;
     gap: 2rem;
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    /* auto: la animación de las flechas la hace el JS, así que el CSS no debe
+       animar también el mismo scroll. El snap de aquí abajo sigue sirviendo para
+       alinear las tarjetas cuando se desliza con el dedo. */
+    scroll-behavior: auto;
+    /* Sin padding lateral: así scrollLeft arranca en 0 justo y las flechas saben
+       con exactitud cuándo estás al principio o al final. */
+    padding: 0.5rem 0 1rem;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.services-track::-webkit-scrollbar {
+    display: none;
+}
+
+.services-track:focus-visible {
+    outline: 2px solid var(--burgundy);
+    outline-offset: 4px;
+}
+
+.services-track .service-card {
+    flex: 0 0 calc((100% - 4rem) / 3);
+    min-width: 0;
+    scroll-snap-align: start;
+}
+
+.carousel-btn {
+    flex: 0 0 auto;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid var(--accent-color);
+    background: var(--bg-accent);
+    color: var(--text-color);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.carousel-btn:hover:not(:disabled) {
+    background: var(--text-color);
+    color: var(--bg-color);
+}
+
+.carousel-btn:disabled {
+    opacity: 0.25;
+    cursor: default;
+}
+
+.carousel-btn svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 1.25rem;
+}
+
+.carousel-dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-color);
+    transition: var(--transition);
+}
+
+.carousel-dots span.is-active {
+    width: 26px;
+    border-radius: 4px;
+    background: var(--text-color);
+}
+
+@media (max-width: 991px) {
+    .services-track .service-card {
+        flex-basis: calc((100% - 2rem) / 2);
+    }
+}
+
+@media (max-width: 768px) {
+    .services-track .service-card {
+        flex-basis: 100%;
+        padding: 2.25rem;
+    }
+
+    .carousel-btn {
+        width: 40px;
+        height: 40px;
+    }
+
+    /* En móvil las flechas pasan debajo, centradas: a los lados se comían casi
+       100px de los 375 de pantalla y la tarjeta quedaba muy estrecha. */
+    .services-carousel {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .services-track {
+        order: -1;
+        flex: 0 0 100%;
+    }
 }
 
 .service-card {
@@ -418,6 +583,21 @@ footer {
     text-decoration: none;
     font-weight: 600;
     font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: var(--transition);
+}
+
+.social-links a:hover {
+    color: var(--burgundy);
+}
+
+.social-links svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+    flex: 0 0 auto;
 }
 
 .footer-bottom {
@@ -495,11 +675,34 @@ footer {
     margin-top: 2rem;
 }
 
+/* Caja fija para que todos los logos ocupen lo mismo aunque las imágenes
+   originales tengan proporciones muy distintas (INDICACIONES .docx). */
+.client-logo {
+    display: grid;
+    place-items: center;
+    width: 180px;
+    height: 90px;
+    padding: 0.5rem;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
 .client-logo img {
-    max-width: 160px;
-    max-height: 90px;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
     object-fit: contain;
     transition: var(--transition);
+}
+
+a.client-logo:hover img {
+    transform: scale(1.06);
+}
+
+a.client-logo:focus-visible {
+    outline: 2px solid var(--burgundy);
+    outline-offset: 4px;
 }
 
 .clients-white {
@@ -694,4 +897,59 @@ footer {
     .testimonials-grid {
         grid-template-columns: 1fr;
     }
+}
+
+/* Foto a ancho completo entre servicios y marcas. Sustituye a la antigua tarjeta
+   "Fotografía y Vídeo", que estaba repetida (amg.pdf págs. 4 y 5). */
+.photography {
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.photography-banner img {
+    display: block;
+    width: 100%;
+    height: clamp(260px, 45vh, 520px);
+    object-fit: cover;
+}
+
+/* Campo trampa anti-spam: invisible para las personas. Si viene relleno,
+   FormSubmit descarta el envío. */
+.form-honey {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+/* Página de gracias tras enviar el formulario */
+.thanks {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 0;
+}
+
+.thanks-logo {
+    width: min(260px, 60vw);
+    height: auto;
+    margin: 0 auto 3rem;
+    display: block;
+}
+
+.thanks h1 {
+    font-size: clamp(2.5rem, 8vw, 4rem);
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 1.5rem;
+}
+
+.thanks p {
+    font-size: 1.2rem;
+    color: #e0e0e0;
+    max-width: 560px;
+    margin: 0 auto 3rem;
+    line-height: 1.7;
 }
